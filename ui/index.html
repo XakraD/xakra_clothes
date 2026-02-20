@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <Transition :duration="550" name="nested">
+        <div class="menu" v-show="Show">
+          <div class="start-separator"></div>
+
+          <div class="search-container">
+            <img src="assets/search.png" class="search-icon" alt="search">
+            <input type="text" v-model="searchQuery" class="search-input" placeholder=". . .">
+          </div>
+          
+          <div class="list">
+            <ul>
+              <li class="listbox" v-for="(Cloth, index) in Filtered" :key="index" @click="EjecuteCommand(Cloth.Command)">
+                <div class="item">
+                  <img class="item-img" :src="`assets/${Cloth.Image}.png`" alt="cloth">
+                  <div class="list-labels">
+                    <p>{{ Cloth.Label }}</p>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="end-separator"></div>
+        </div>
+      </Transition>
+    </div>
+  </body>
+</html>
+
+<script src="vendor/vue.js"></script>
+<script src="app.js"></script>
